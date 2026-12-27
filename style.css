@@ -1,0 +1,77 @@
+:root { --verde: #2e7d32; --azul: #062543; --borde: #d5d9d5; --suave: #56605a; --rojo: #b3261e; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f4f4f4; color: #333; font: 16px/1.5 Arial, sans-serif; }
+main { width: min(1240px, 100% - 32px); margin: 32px auto 0; padding: 28px; background: #fff; border-radius: 8px; box-shadow: 0 4px 20px rgb(0 0 0 / 10%); }
+h1 { margin: 0 0 24px; color: var(--azul); font-size: 36px; line-height: 1.2; }
+h1 span { display: block; margin-top: 4px; color: var(--verde); font-size: 20px; }
+
+.controles { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 28px; }
+fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+legend, #campoTramo { color: var(--suave); }
+legend { margin-bottom: 4px; padding: 0; }
+#campoTramo { display: grid; gap: 4px; }
+#periodos input { position: absolute; opacity: 0; }
+#periodos span { display: block; padding: 10px 16px; border: 1px solid var(--verde); border-radius: 6px; color: var(--verde); font-weight: bold; cursor: pointer; }
+#periodos span:hover { background: #edf6ee; }
+#periodos :checked + span { background: var(--verde); color: #fff; }
+
+button, select { min-height: 44px; padding: 8px 16px; border: 1px solid var(--verde); border-radius: 6px; background: #fff; color: var(--verde); font: inherit; font-weight: bold; cursor: pointer; }
+button:hover { background: #edf6ee; }
+.principal { background: var(--verde); color: #fff; }
+.principal:hover { background: #1f5f24; }
+:focus-visible, #periodos :focus-visible + span { outline: 3px solid #1565c0; outline-offset: 2px; }
+
+#resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin: 28px 0 12px; }
+#resumen div { padding-top: 10px; border-top: 1px solid var(--borde); }
+#resumen dt { color: var(--suave); }
+#resumen dd { margin: 0; color: var(--azul); font-size: 24px; font-weight: bold; font-variant-numeric: tabular-nums; }
+#aviso { min-height: 24px; margin: 0 0 12px; color: var(--rojo); font-weight: bold; }
+
+.desliza { overflow-x: auto; border: 1px solid var(--borde); border-radius: 6px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--borde); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody:last-child tr:last-child > * { border-bottom: 0; }
+th:first-child { position: sticky; left: 0; z-index: 1; min-width: 252px; background: #fff; text-align: left; }
+thead th, thead th:first-child { background: var(--verde); color: #fff; }
+.titulo th:first-child { background: #e3f0e4; color: #1f5f24; }
+.titulo span { position: sticky; left: 10px; }
+.calculada > *, .calculada > th:first-child { background: #f6f8f6; }
+.total > * { font-weight: bold; }
+td input, .concepto input { width: 100%; min-width: 116px; min-height: 40px; padding: 6px 10px; border: 1px solid #8a948d; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+td input { text-align: right; appearance: textfield; }
+td input::-webkit-inner-spin-button { display: none; }
+input:invalid { border-color: var(--rojo); box-shadow: 0 0 0 1px var(--rojo); }
+.concepto { display: flex; gap: 6px; }
+.quitar { min-width: 40px; min-height: 40px; padding: 0; border-color: transparent; background: none; color: var(--rojo); font-size: 22px; line-height: 1; }
+.quitar:hover { background: #fbeceb; }
+.agregar td { text-align: left; }
+.agregar button { position: sticky; left: 10px; }
+.negativo, #resumen .negativo { color: var(--rojo); }
+
+.nota, footer { color: var(--suave); }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+footer { padding: 24px; text-align: center; }
+
+@media (max-width: 640px) {
+  main { width: 100%; margin: 0; padding: 20px 16px; border-radius: 0; }
+  h1 { font-size: 30px; }
+  #periodos label { flex: 1 1 40%; } #periodos span { text-align: center; }
+  #resumen { grid-template-columns: 1fr 1fr; } #resumen dd { font-size: 19px; }
+  th:first-child { min-width: 188px; max-width: 188px; white-space: normal; }
+  .titulo th:first-child { max-width: none; }
+  .concepto { gap: 0; } .concepto input { min-width: 0; padding: 4px; font-size: 14px; } .quitar { min-width: 32px; }
+}
+
+@media print {
+  @page { size: landscape; margin: 10mm; }
+  body, main { background: #fff; box-shadow: none; }
+  main { width: 100%; margin: 0; padding: 0; }
+  .controles, .acciones, .agregar, .quitar, .nota, footer { display: none; }
+  .desliza { overflow: visible; border: 0; }
+  table { font-size: 7.5pt; } th, td { padding: 4px 3px; }
+  th:first-child { position: static; min-width: 0; max-width: none; }
+  td input, .concepto input { width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; box-shadow: none; appearance: textfield; }
+  input::placeholder { color: transparent; }
+  thead th, .titulo th:first-child { print-color-adjust: exact; }
+}

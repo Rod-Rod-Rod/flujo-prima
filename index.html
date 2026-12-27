@@ -1,24 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flujo de Efectivo - Menú</title>
-    <link rel="stylesheet" href="index.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flujo de efectivo</title>
+<meta name="description" content="Calculadora de flujo de efectivo por trimestre, cuatrimestre, semestre o año.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="caja">
-        <h1>Menú de Inicio</h1>
-        <p>Seleccione el periodo del Flujo de Efectivo:</p>
-        <section class="botones">
-            <a href="TRIMESTRAL.html">TRIMESTRAL</a>
-            <a href="CUATRIMESTRAL.html">CUATRIMESTRAL</a>
-            <a href="SEMESTRAL.html">SEMESTRAL</a>
-            <a href="ANUAL.html">ANUAL</a>
-        </section>
-    </main>
-    <footer>
-        <p class="present">Proyecto en grupo · Contabilidad II</p>
-    </footer>
+<main>
+  <h1>Flujo de efectivo <span id="rango"></span></h1>
+
+  <div class="controles">
+    <fieldset id="periodos">
+      <legend>Periodo</legend>
+      <label><input type="radio" name="duracion" value="3"><span>Trimestral</span></label>
+      <label><input type="radio" name="duracion" value="4"><span>Cuatrimestral</span></label>
+      <label><input type="radio" name="duracion" value="6"><span>Semestral</span></label>
+      <label><input type="radio" name="duracion" value="12"><span>Anual</span></label>
+    </fieldset>
+    <label id="campoTramo">Meses <select id="tramo"></select></label>
+  </div>
+
+  <dl id="resumen"></dl>
+  <p id="aviso" role="status"></p>
+
+  <div class="desliza" tabindex="0" role="region" aria-label="Tabla de flujo de efectivo">
+    <table id="tabla"></table>
+  </div>
+
+  <p class="nota">Los montos están en quetzales y el ejemplo es inventado. Todo se guarda solo en este navegador.</p>
+  <div class="acciones">
+    <button id="csv" class="principal">Descargar CSV</button>
+    <button id="imprimir">Imprimir</button>
+    <button id="ejemplo">Cargar ejemplo</button>
+    <button id="vaciar">Vaciar todo</button>
+  </div>
+</main>
+<footer>Proyecto en grupo · Contabilidad II</footer>
+<script src="calculo.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
