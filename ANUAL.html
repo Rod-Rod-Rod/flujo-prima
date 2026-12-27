@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flujo de Efectivo Anual</title>
+    <link rel="stylesheet" href="6y12.css">
+    <script>
+        function calcularTotalIngresos() {
+            let totalEnero = 0;
+            let totalFebrero = 0;
+            let totalMarzo = 0;
+            let totalAbril = 0;
+            let totalMayo = 0;
+            let totalJunio = 0;
+            let totalJulio = 0;
+            let totalAgosto = 0;
+            let totalSeptiembre = 0;
+            let totalOctubre = 0;
+            let totalNoviembre = 0;
+            let totalDiciembre = 0;
+    
+            document.querySelectorAll(".ingreso-enero").forEach(input => totalEnero += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-febrero").forEach(input => totalFebrero += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-marzo").forEach(input => totalMarzo += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-abril").forEach(input => totalAbril += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-mayo").forEach(input => totalMayo += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-junio").forEach(input => totalJunio += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-julio").forEach(input => totalJulio += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-agosto").forEach(input => totalAgosto += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-septiembre").forEach(input => totalSeptiembre += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-octubre").forEach(input => totalOctubre += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-noviembre").forEach(input => totalNoviembre += parseFloat(input.value) || 0);
+            document.querySelectorAll(".ingreso-diciembre").forEach(input => totalDiciembre += parseFloat(input.value) || 0);
+    
+            document.getElementById("totalEneroIngreso").value = totalEnero;
+            document.getElementById("totalFebreroIngreso").value = totalFebrero;
+            document.getElementById("totalMarzoIngreso").value = totalMarzo;
+            document.getElementById("totalAbrilIngreso").value = totalAbril;
+            document.getElementById("totalMayoIngreso").value = totalMayo;
+            document.getElementById("totalJunioIngreso").value = totalJunio;
+            document.getElementById("totalJulioIngreso").value = totalJulio;
+            document.getElementById("totalAgostoIngreso").value = totalAgosto;
+            document.getElementById("totalSeptiembreIngreso").value = totalSeptiembre;
+            document.getElementById("totalOctubreIngreso").value = totalOctubre;
+            document.getElementById("totalNoviembreIngreso").value = totalNoviembre;
+            document.getElementById("totalDiciembreIngreso").value = totalDiciembre;
+    
+            calcularDiferencia();
+        }
+    
+        function calcularTotalEgresos() {
+            let totalEnero = 0;
+            let totalFebrero = 0;
+            let totalMarzo = 0;
+            let totalAbril = 0;
+            let totalMayo = 0;
+            let totalJunio = 0;
+            let totalJulio = 0;
+            let totalAgosto = 0;
+            let totalSeptiembre = 0;
+            let totalOctubre = 0;
+            let totalNoviembre = 0;
+            let totalDiciembre = 0;
+    
+            document.querySelectorAll(".egreso-enero").forEach(input => totalEnero += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-febrero").forEach(input => totalFebrero += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-marzo").forEach(input => totalMarzo += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-abril").forEach(input => totalAbril += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-mayo").forEach(input => totalMayo += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-junio").forEach(input => totalJunio += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-julio").forEach(input => totalJulio += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-agosto").forEach(input => totalAgosto += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-septiembre").forEach(input => totalSeptiembre += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-octubre").forEach(input => totalOctubre += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-noviembre").forEach(input => totalNoviembre += parseFloat(input.value) || 0);
+            document.querySelectorAll(".egreso-diciembre").forEach(input => totalDiciembre += parseFloat(input.value) || 0);            
+    
+            document.getElementById("totalEneroEgreso").value = totalEnero;
+            document.getElementById("totalFebreroEgreso").value = totalFebrero;
+            document.getElementById("totalMarzoEgreso").value = totalMarzo;
+            document.getElementById("totalAbrilEgreso").value = totalAbril;
+            document.getElementById("totalMayoEgreso").value = totalMayo;
+            document.getElementById("totalJunioEgreso").value = totalJunio;
+            document.getElementById("totalJulioEgreso").value = totalJulio;
+            document.getElementById("totalAgostoEgreso").value = totalAgosto;
+            document.getElementById("totalSeptiembreEgreso").value = totalSeptiembre;
+            document.getElementById("totalOctubreEgreso").value = totalOctubre;
+            document.getElementById("totalNoviembreEgreso").value = totalNoviembre;
+            document.getElementById("totalDiciembreEgreso").value = totalDiciembre;
+    
+            calcularDiferencia();
+        }
+    
+        function calcularDiferencia() {
+            const totalIngresoEnero = parseFloat(document.getElementById("totalEneroIngreso").value) || 0;
+            const totalIngresoFebrero = parseFloat(document.getElementById("totalFebreroIngreso").value) || 0;
+            const totalIngresoMarzo = parseFloat(document.getElementById("totalMarzoIngreso").value) || 0;
+            const totalIngresoAbril = parseFloat(document.getElementById("totalAbrilIngreso").value) || 0;
+            const totalIngresoMayo = parseFloat(document.getElementById("totalMayoIngreso").value) || 0;
+            const totalIngresoJunio = parseFloat(document.getElementById("totalJunioIngreso").value) || 0;
+            const totalIngresoJulio = parseFloat(document.getElementById("totalJulioIngreso").value) || 0;
+            const totalIngresoAgosto = parseFloat(document.getElementById("totalAgostoIngreso").value) || 0;
+            const totalIngresoSeptiembre = parseFloat(document.getElementById("totalSeptiembreIngreso").value) || 0;
+            const totalIngresoOctubre = parseFloat(document.getElementById("totalOctubreIngreso").value) || 0;
+            const totalIngresoNoviembre = parseFloat(document.getElementById("totalNoviembreIngreso").value) || 0;
+            const totalIngresoDiciembre = parseFloat(document.getElementById("totalDiciembreIngreso").value) || 0;
+    
+            const totalEgresoEnero = parseFloat(document.getElementById("totalEneroEgreso").value) || 0;
+            const totalEgresoFebrero = parseFloat(document.getElementById("totalFebreroEgreso").value) || 0;
+            const totalEgresoMarzo = parseFloat(document.getElementById("totalMarzoEgreso").value) || 0;
+            const totalEgresoAbril = parseFloat(document.getElementById("totalAbrilEgreso").value) || 0;
+            const totalEgresoMayo = parseFloat(document.getElementById("totalMayoEgreso").value) || 0;
+            const totalEgresoJunio = parseFloat(document.getElementById("totalJunioEgreso").value) || 0;
+            const totalEgresoJulio = parseFloat(document.getElementById("totalJulioEgreso").value) || 0;
+            const totalEgresoAgosto = parseFloat(document.getElementById("totalAgostoEgreso").value) || 0;
+            const totalEgresoSeptiembre = parseFloat(document.getElementById("totalSeptiembreEgreso").value) || 0;
+            const totalEgresoOctubre = parseFloat(document.getElementById("totalOctubreEgreso").value) || 0;
+            const totalEgresoNoviembre = parseFloat(document.getElementById("totalNoviembreEgreso").value) || 0;
+            const totalEgresoDiciembre = parseFloat(document.getElementById("totalDiciembreEgreso").value) || 0;
+    
+            const diferenciaEnero = totalIngresoEnero - totalEgresoEnero;
+            const diferenciaFebrero = totalIngresoFebrero - totalEgresoFebrero;
+            const diferenciaMarzo = totalIngresoMarzo - totalEgresoMarzo;
+            const diferenciaAbril = totalIngresoAbril - totalEgresoAbril;
+            const diferenciaMayo = totalIngresoMayo - totalEgresoMayo;
+            const diferenciaJunio = totalIngresoJunio - totalEgresoJunio;
+            const diferenciaJulio = totalIngresoJulio - totalEgresoJulio;
+            const diferenciaAgosto = totalIngresoAgosto - totalEgresoAgosto;
+            const diferenciaSeptiembre = totalIngresoSeptiembre - totalEgresoSeptiembre;
+            const diferenciaOctubre = totalIngresoOctubre - totalEgresoOctubre;
+            const diferenciaNoviembre = totalIngresoNoviembre - totalEgresoNoviembre;
+            const diferenciaDiciembre = totalIngresoDiciembre - totalEgresoDiciembre;
+    
+            document.getElementById("diferenciaEnero").value = diferenciaEnero;
+            document.getElementById("diferenciaFebrero").value = diferenciaFebrero;
+            document.getElementById("diferenciaMarzo").value = diferenciaMarzo;
+            document.getElementById("diferenciaAbril").value = diferenciaAbril;
+            document.getElementById("diferenciaMayo").value = diferenciaMayo;
+            document.getElementById("diferenciaJunio").value = diferenciaJunio;
+            document.getElementById("diferenciaJulio").value = diferenciaJulio;
+            document.getElementById("diferenciaAgosto").value = diferenciaAgosto;
+            document.getElementById("diferenciaSeptiembre").value = diferenciaSeptiembre;
+            document.getElementById("diferenciaOctubre").value = diferenciaOctubre;
+            document.getElementById("diferenciaNoviembre").value = diferenciaNoviembre;
+            document.getElementById("diferenciaDiciembre").value = diferenciaDiciembre;
+
+            document.getElementById("SaldoFebrero").value = diferenciaEnero;
+            document.getElementById("SaldoMarzo").value = diferenciaFebrero;
+            document.getElementById("SaldoAbril").value = diferenciaMarzo;
+            document.getElementById("SaldoMayo").value = diferenciaAbril;
+            document.getElementById("SaldoJunio").value = diferenciaMayo;
+            document.getElementById("SaldoJulio").value = diferenciaJunio;
+            document.getElementById("SaldoAgosto").value = diferenciaJulio;
+            document.getElementById("SaldoSeptiembre").value = diferenciaAgosto;
+            document.getElementById("SaldoOctubre").value = diferenciaSeptiembre;
+            document.getElementById("SaldoNoviembre").value = diferenciaOctubre;
+            document.getElementById("SaldoDiciembre").value = diferenciaNoviembre;
+
+        }
+    
+        function agregarFilaIngreso() {
+            const tabla = document.getElementById("tablaIngresos");
+            const nuevaFila = tabla.insertRow(tabla.rows.length - 2); // Inserta antes del total de ingresos
+            nuevaFila.insertCell(0).innerHTML = '<input type="text" placeholder="Nueva categoría">';
+            nuevaFila.insertCell(1).innerHTML = '<input type="number" class="ingreso-enero" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(2).innerHTML = '<input type="number" class="ingreso-febrero" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(3).innerHTML = '<input type="number" class="ingreso-marzo" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(4).innerHTML = '<input type="number" class="ingreso-abril" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(5).innerHTML = '<input type="number" class="ingreso-mayo" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(6).innerHTML = '<input type="number" class="ingreso-junio" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(7).innerHTML = '<input type="number" class="ingreso-julio" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(8).innerHTML = '<input type="number" class="ingreso-agosto" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(9).innerHTML = '<input type="number" class="ingreso-septiembre" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(10).innerHTML = '<input type="number" class="ingreso-octubre" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(11).innerHTML = '<input type="number" class="ingreso-noviembre" oninput="calcularTotalIngresos()">';
+            nuevaFila.insertCell(12).innerHTML = '<input type="number" class="ingreso-diciembre" oninput="calcularTotalIngresos()">';
+
+            calcularTotalIngresos();
+        }
+    
+        function agregarFilaEgreso() {
+            const tabla = document.getElementById("tablaEgresos");
+            const nuevaFila = tabla.insertRow(tabla.rows.length - 2); // Inserta antes del total de egresos
+            nuevaFila.insertCell(0).innerHTML = '<input type="text" placeholder="Nueva categoría">';
+            nuevaFila.insertCell(1).innerHTML = '<input type="number" class="egreso-enero" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(2).innerHTML = '<input type="number" class="egreso-febrero" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(3).innerHTML = '<input type="number" class="egreso-marzo" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(4).innerHTML = '<input type="number" class="egreso-abril" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(5).innerHTML = '<input type="number" class="egreso-mayo" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(6).innerHTML = '<input type="number" class="egreso-junio" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(7).innerHTML = '<input type="number" class="egreso-julio" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(8).innerHTML = '<input type="number" class="egreso-agosto" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(9).innerHTML = '<input type="number" class="egreso-septiembre" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(10).innerHTML = '<input type="number" class="egreso-octubre" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(11).innerHTML = '<input type="number" class="egreso-noviembre" oninput="calcularTotalEgresos()">';
+            nuevaFila.insertCell(12).innerHTML = '<input type="number" class="egreso-diciembre" oninput="calcularTotalEgresos()">';
+
+            calcularTotalEgresos();
+        }
+    </script>
+</head>
+<body>
+    <h1>Flujo de Efectivo Anual (Enero - Diciembre)</h1>
+    <table id="tablaIngresos" border>
+        <tr>
+            <th>Concepto</th>
+            <th>Enero</th>
+            <th>Febrero</th>
+            <th>Marzo</th>
+            <th>Abril</th>
+            <th>Mayo</th>
+            <th>Junio</th>
+            <th>Julio</th>
+            <th>Agosto</th>
+            <th>Septiembre</th>
+            <th>Octubre</th>
+            <th>Noviembre</th>
+            <th>Diciembre</th>
+        </tr>
+        <tr>
+            <th colspan="13" style="text-align: center; font-weight: bold">Ingresos</th>
+        </tr>
+        <tr>
+            <td>Saldo Inicial</td>
+            <td><input type="number" class="ingreso-enero" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-febrero" oninput="calcularTotalIngresos()" id="SaldoFebrero" readonly></td>
+            <td><input type="number" class="ingreso-marzo" oninput="calcularTotalIngresos()" id="SaldoMarzo" readonly></td>
+            <td><input type="number" class="ingreso-abril" oninput="calcularTotalIngresos()" id="SaldoAbril" readonly></td>
+            <td><input type="number" class="ingreso-mayo" oninput="calcularTotalIngresos()" id="SaldoMayo" readonly></td>
+            <td><input type="number" class="ingreso-junio" oninput="calcularTotalIngresos()" id="SaldoJunio" readonly></td>
+            <td><input type="number" class="ingreso-julio" oninput="calcularTotalIngresos()" id="SaldoJulio" readonly></td>
+            <td><input type="number" class="ingreso-agosto" oninput="calcularTotalIngresos()" id="SaldoAgosto" readonly></td>
+            <td><input type="number" class="ingreso-septiembre" oninput="calcularTotalIngresos()" id="SaldoSeptiembre" readonly></td>
+            <td><input type="number" class="ingreso-octubre" oninput="calcularTotalIngresos()" id="SaldoOctubre" readonly></td>
+            <td><input type="number" class="ingreso-noviembre" oninput="calcularTotalIngresos()" id="SaldoNoviembre" readonly></td>
+            <td><input type="number" class="ingreso-diciembre" oninput="calcularTotalIngresos()" id="SaldoDiciembre" readonly></td>
+        </tr>
+        <tr>
+            <td>Ventas al Contado</td>
+            <td><input type="number" class="ingreso-enero" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-febrero" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-marzo" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-abril" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-mayo" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-junio" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-julio" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-agosto" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-septiembre" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-octubre" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-noviembre" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-diciembre" oninput="calcularTotalIngresos()"></td>
+        </tr>
+        <tr>
+            <td>Prestamos</td>
+            <td><input type="number" class="ingreso-enero" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-febrero" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-marzo" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-abril" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-mayo" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-junio" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-julio" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-agosto" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-septiembre" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-octubre" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-noviembre" oninput="calcularTotalIngresos()"></td>
+            <td><input type="number" class="ingreso-diciembre" oninput="calcularTotalIngresos()"></td>
+        </tr>
+        <tr>
+            <td colspan="13" style="text-align: center;">
+                <button onclick="agregarFilaIngreso()">Agregar otra categoría de Ingreso</button>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Total de Ingresos</strong></td>
+            <td><input type="number" id="totalEneroIngreso" readonly></td>
+            <td><input type="number" id="totalFebreroIngreso" readonly></td>
+            <td><input type="number" id="totalMarzoIngreso" readonly></td>
+            <td><input type="number" id="totalAbrilIngreso" readonly></td>
+            <td><input type="number" id="totalMayoIngreso" readonly></td>
+            <td><input type="number" id="totalJunioIngreso" readonly></td>
+            <td><input type="number" id="totalJulioIngreso" readonly></td>
+            <td><input type="number" id="totalAgostoIngreso" readonly></td>
+            <td><input type="number" id="totalSeptiembreIngreso" readonly></td>
+            <td><input type="number" id="totalOctubreIngreso" readonly></td>
+            <td><input type="number" id="totalNoviembreIngreso" readonly></td>
+            <td><input type="number" id="totalDiciembreIngreso" readonly></td>
+        </tr>
+    </table>
+    <table id="tablaEgresos" border>
+        <tr>
+            <th colspan="13" style="text-align: center; font-weight: bold">Egresos</th>
+        </tr>
+        <tr>
+            <td>Sueldos</td>
+            <td><input type="number" class="egreso-enero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-febrero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-marzo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-abril" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-mayo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-junio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-julio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-agosto" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-septiembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-octubre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-noviembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-diciembre" oninput="calcularTotalEgresos()"></td>
+        </tr>
+        <tr>
+            <td>Compras</td>
+            <td><input type="number" class="egreso-enero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-febrero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-marzo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-abril" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-mayo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-junio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-julio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-agosto" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-septiembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-octubre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-noviembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-diciembre" oninput="calcularTotalEgresos()"></td>
+        </tr>
+        <tr>
+            <td>Agua</td>
+            <td><input type="number" class="egreso-enero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-febrero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-marzo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-abril" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-mayo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-junio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-julio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-agosto" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-septiembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-octubre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-noviembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-diciembre" oninput="calcularTotalEgresos()"></td>
+        </tr>
+        <tr>
+            <td>Luz</td>
+            <td><input type="number" class="egreso-enero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-febrero" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-marzo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-abril" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-mayo" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-junio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-julio" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-agosto" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-septiembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-octubre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-noviembre" oninput="calcularTotalEgresos()"></td>
+            <td><input type="number" class="egreso-diciembre" oninput="calcularTotalEgresos()"></td>
+        </tr>
+        <tr>
+            <td colspan="13" style="text-align: center;">
+                <button onclick="agregarFilaEgreso()">Agregar otra categoría de Egreso</button>
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Total de Egresos</strong></td>
+            <td><input type="number" id="totalEneroEgreso" readonly></td>
+            <td><input type="number" id="totalFebreroEgreso" readonly></td>
+            <td><input type="number" id="totalMarzoEgreso" readonly></td>
+            <td><input type="number" id="totalAbrilEgreso" readonly></td>
+            <td><input type="number" id="totalMayoEgreso" readonly></td>
+            <td><input type="number" id="totalJunioEgreso" readonly></td>
+            <td><input type="number" id="totalJulioEgreso" readonly></td>
+            <td><input type="number" id="totalAgostoEgreso" readonly></td>
+            <td><input type="number" id="totalSeptiembreEgreso" readonly></td>
+            <td><input type="number" id="totalOctubreEgreso" readonly></td>
+            <td><input type="number" id="totalNoviembreEgreso" readonly></td>
+            <td><input type="number" id="totalDiciembreEgreso" readonly></td>
+        </tr>
+    </table>
+    <table border>
+        <tr>
+            <td><strong>Flujo de Efectivo</strong></td>
+            <td><input type="number" id="diferenciaEnero" readonly></td>
+            <td><input type="number" id="diferenciaFebrero" readonly></td>
+            <td><input type="number" id="diferenciaMarzo" readonly></td>
+            <td><input type="number" id="diferenciaAbril" readonly></td>
+            <td><input type="number" id="diferenciaMayo" readonly></td>
+            <td><input type="number" id="diferenciaJunio" readonly></td>
+            <td><input type="number" id="diferenciaJulio" readonly></td>
+            <td><input type="number" id="diferenciaAgosto" readonly></td>
+            <td><input type="number" id="diferenciaSeptiembre" readonly></td>
+            <td><input type="number" id="diferenciaOctubre" readonly></td>
+            <td><input type="number" id="diferenciaNoviembre" readonly></td>
+            <td><input type="number" id="diferenciaDiciembre" readonly></td>
+        </tr>
+    </table>
+    <br>
+    <button onclick="window.location.href='index.html'">Ir al Inicio</button>
+</body>
+</html>
